@@ -1,0 +1,1333 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AcessIA — Plataforma Inteligente de Acessibilidade</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0d1f3c;
+    --blue: #1a56db;
+    --blue-mid: #3b82f6;
+    --teal: #0e9f6e;
+    --teal-light: #d1fae5;
+    --amber: #d97706;
+    --amber-light: #fef3c7;
+    --purple: #6d28d9;
+    --purple-light: #ede9fe;
+    --white: #ffffff;
+    --off-white: #f8f9fc;
+    --gray-100: #f1f5f9;
+    --gray-200: #e2e8f0;
+    --gray-500: #64748b;
+    --gray-700: #334155;
+    --gray-900: #0f172a;
+    --font-display: 'Syne', sans-serif;
+    --font-body: 'DM Sans', sans-serif;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--font-body);
+    background: var(--off-white);
+    color: var(--gray-900);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 5vw; height: 64px;
+    background: rgba(13,31,60,0.95);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+  .nav-logo {
+    font-family: var(--font-display);
+    font-size: 1.35rem; font-weight: 800;
+    color: var(--white);
+    letter-spacing: -0.02em;
+  }
+  .nav-logo span { color: #60a5fa; }
+  .nav-links {
+    display: flex; gap: 2rem; list-style: none;
+  }
+  .nav-links a {
+    font-size: 0.875rem; font-weight: 400;
+    color: rgba(255,255,255,0.65);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: #fff; }
+  .nav-cta {
+    background: var(--blue);
+    color: #fff !important;
+    padding: 0.45rem 1.1rem;
+    border-radius: 6px;
+    font-weight: 500 !important;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    background: var(--navy);
+    display: flex; align-items: center;
+    padding: 100px 5vw 80px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 60% 50% at 70% 50%, rgba(26,86,219,0.18) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 60% at 20% 80%, rgba(14,159,110,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-grid {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+    background-size: 60px 60px;
+    pointer-events: none;
+  }
+  .hero-content {
+    position: relative; z-index: 1;
+    max-width: 680px;
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    background: rgba(26,86,219,0.2);
+    border: 1px solid rgba(59,130,246,0.4);
+    color: #93c5fd;
+    font-size: 0.8rem; font-weight: 500;
+    padding: 0.35rem 0.9rem;
+    border-radius: 100px;
+    margin-bottom: 2rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+  .hero-badge::before {
+    content: '';
+    width: 6px; height: 6px;
+    background: #60a5fa;
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(0.8); }
+  }
+  .hero h1 {
+    font-family: var(--font-display);
+    font-size: clamp(3rem, 7vw, 5.5rem);
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.03em;
+    color: #fff;
+    margin-bottom: 0.5rem;
+  }
+  .hero h1 .accent { color: #60a5fa; }
+  .hero-sub {
+    font-family: var(--font-display);
+    font-size: clamp(1rem, 2.5vw, 1.4rem);
+    font-weight: 400;
+    color: rgba(255,255,255,0.5);
+    margin-bottom: 1.5rem;
+    letter-spacing: -0.01em;
+  }
+  .hero p {
+    font-size: 1.05rem;
+    line-height: 1.75;
+    color: rgba(255,255,255,0.65);
+    max-width: 520px;
+    margin-bottom: 2.5rem;
+  }
+  .hero-ctas {
+    display: flex; gap: 1rem; flex-wrap: wrap;
+  }
+  .btn-primary {
+    background: var(--blue);
+    color: #fff;
+    padding: 0.8rem 1.8rem;
+    border-radius: 8px;
+    font-family: var(--font-body);
+    font-size: 0.95rem; font-weight: 500;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.15s;
+    display: inline-flex; align-items: center; gap: 0.5rem;
+  }
+  .btn-primary:hover { background: #1d4ed8; transform: translateY(-1px); }
+  .btn-outline {
+    background: transparent;
+    color: rgba(255,255,255,0.8);
+    border: 1px solid rgba(255,255,255,0.2);
+    padding: 0.8rem 1.8rem;
+    border-radius: 8px;
+    font-size: 0.95rem; font-weight: 400;
+    text-decoration: none;
+    transition: border-color 0.2s, color 0.2s;
+    display: inline-flex; align-items: center; gap: 0.5rem;
+  }
+  .btn-outline:hover { border-color: rgba(255,255,255,0.5); color: #fff; }
+
+  .hero-stats {
+    position: absolute; right: 5vw; top: 50%; transform: translateY(-50%);
+    display: flex; flex-direction: column; gap: 1rem;
+    z-index: 1;
+  }
+  .stat-card {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 12px;
+    padding: 1.2rem 1.5rem;
+    text-align: right;
+    backdrop-filter: blur(8px);
+    transition: border-color 0.2s;
+  }
+  .stat-card:hover { border-color: rgba(59,130,246,0.4); }
+  .stat-number {
+    font-family: var(--font-display);
+    font-size: 2rem; font-weight: 800;
+    color: #60a5fa;
+    line-height: 1;
+  }
+  .stat-label {
+    font-size: 0.78rem;
+    color: rgba(255,255,255,0.45);
+    margin-top: 0.25rem;
+  }
+
+  /* ── SECTIONS SHARED ── */
+  section { padding: 100px 5vw; }
+  .section-label {
+    font-size: 0.75rem; font-weight: 600;
+    letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--blue);
+    margin-bottom: 0.75rem;
+  }
+  h2.section-title {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+    color: var(--navy);
+    margin-bottom: 1rem;
+  }
+  .section-desc {
+    font-size: 1.05rem;
+    color: var(--gray-500);
+    max-width: 580px;
+    line-height: 1.75;
+    margin-bottom: 3.5rem;
+  }
+
+  /* ── PROBLEMA ── */
+  .problema { background: #fff; }
+  .problema-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+    background: var(--gray-200);
+    border-radius: 16px;
+    overflow: hidden;
+  }
+  .problema-item {
+    background: #fff;
+    padding: 2rem;
+    position: relative;
+  }
+  .problema-item::before {
+    content: '';
+    position: absolute; top: 0; left: 0;
+    width: 3px; height: 100%;
+    background: var(--gray-200);
+    transition: background 0.3s;
+  }
+  .problema-item:hover::before { background: var(--blue); }
+  .problema-icon {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+    display: block;
+  }
+  .problema-item h3 {
+    font-family: var(--font-display);
+    font-size: 1rem; font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 0.5rem;
+  }
+  .problema-item p {
+    font-size: 0.9rem;
+    color: var(--gray-500);
+    line-height: 1.65;
+  }
+
+  /* ── SOLUÇÃO / MÓDULOS ── */
+  .modulos { background: var(--navy); }
+  .modulos .section-label { color: #60a5fa; }
+  .modulos h2.section-title { color: #fff; }
+  .modulos .section-desc { color: rgba(255,255,255,0.5); }
+
+  .modulos-tabs {
+    display: flex; gap: 0.5rem;
+    flex-wrap: wrap;
+    margin-bottom: 2.5rem;
+  }
+  .tab-btn {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    color: rgba(255,255,255,0.55);
+    padding: 0.55rem 1.1rem;
+    border-radius: 100px;
+    font-family: var(--font-body);
+    font-size: 0.85rem; cursor: pointer;
+    transition: all 0.2s;
+  }
+  .tab-btn.active, .tab-btn:hover {
+    background: var(--blue);
+    border-color: var(--blue);
+    color: #fff;
+  }
+
+  .tab-content { display: none; }
+  .tab-content.active { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem; align-items: start; }
+
+  .tab-info h3 {
+    font-family: var(--font-display);
+    font-size: 1.6rem; font-weight: 800;
+    color: #fff;
+    margin-bottom: 1rem;
+    letter-spacing: -0.02em;
+  }
+  .tab-info p {
+    font-size: 0.95rem;
+    color: rgba(255,255,255,0.6);
+    line-height: 1.75;
+    margin-bottom: 1.5rem;
+  }
+  .feature-list { list-style: none; display: flex; flex-direction: column; gap: 0.65rem; }
+  .feature-list li {
+    display: flex; align-items: flex-start; gap: 0.75rem;
+    font-size: 0.9rem;
+    color: rgba(255,255,255,0.7);
+    line-height: 1.5;
+  }
+  .feature-list li::before {
+    content: '→';
+    color: #60a5fa;
+    font-weight: 600;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .tab-visual {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 16px;
+    padding: 2rem;
+    display: flex; flex-direction: column; gap: 1rem;
+  }
+  .feature-card {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 10px;
+    padding: 1rem 1.25rem;
+    display: flex; align-items: center; gap: 1rem;
+    transition: border-color 0.2s;
+  }
+  .feature-card:hover { border-color: rgba(59,130,246,0.4); }
+  .fc-icon {
+    width: 36px; height: 36px;
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem;
+    flex-shrink: 0;
+  }
+  .fc-text h4 {
+    font-size: 0.875rem; font-weight: 500;
+    color: #fff;
+    margin-bottom: 0.2rem;
+  }
+  .fc-text p {
+    font-size: 0.78rem;
+    color: rgba(255,255,255,0.45);
+    margin: 0;
+    line-height: 1.4;
+  }
+  .prio-badge {
+    margin-left: auto;
+    font-size: 0.7rem; font-weight: 600;
+    padding: 0.25rem 0.6rem;
+    border-radius: 100px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .prio-alta { background: #fef2f2; color: #dc2626; }
+  .prio-media { background: #fffbeb; color: #d97706; }
+  .prio-baixa { background: #ecfdf5; color: #059669; }
+
+  /* ── COMO FUNCIONA ── */
+  .como { background: var(--gray-100); }
+  .flow {
+    display: flex;
+    align-items: flex-start;
+    gap: 0;
+    position: relative;
+    overflow-x: auto;
+    padding-bottom: 1rem;
+  }
+  .flow-step {
+    flex: 1; min-width: 160px;
+    display: flex; flex-direction: column; align-items: center;
+    text-align: center;
+    padding: 0 1rem;
+    position: relative;
+  }
+  .flow-step:not(:last-child)::after {
+    content: '→';
+    position: absolute;
+    right: -10px; top: 28px;
+    font-size: 1.2rem;
+    color: var(--blue);
+    font-weight: 700;
+  }
+  .flow-num {
+    width: 56px; height: 56px;
+    border-radius: 50%;
+    background: var(--blue);
+    color: #fff;
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--font-display);
+    font-size: 1.3rem; font-weight: 800;
+    margin-bottom: 1rem;
+    position: relative;
+    z-index: 1;
+    box-shadow: 0 0 0 8px rgba(26,86,219,0.12);
+  }
+  .flow-step h4 {
+    font-family: var(--font-display);
+    font-size: 0.9rem; font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 0.4rem;
+  }
+  .flow-step p {
+    font-size: 0.8rem;
+    color: var(--gray-500);
+    line-height: 1.55;
+  }
+
+  /* ── COMPARATIVO ── */
+  .comparativo { background: #fff; }
+  .compare-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+  }
+  .compare-col {
+    border-radius: 16px;
+    overflow: hidden;
+  }
+  .compare-header {
+    padding: 1.25rem 1.5rem;
+    font-family: var(--font-display);
+    font-size: 1rem; font-weight: 700;
+    display: flex; align-items: center; gap: 0.75rem;
+  }
+  .compare-before .compare-header { background: #fef2f2; color: #991b1b; }
+  .compare-after .compare-header { background: #ecfdf5; color: #065f46; }
+  .compare-items { display: flex; flex-direction: column; }
+  .compare-item {
+    padding: 1rem 1.5rem;
+    font-size: 0.9rem;
+    line-height: 1.55;
+    border-bottom: 1px solid var(--gray-100);
+    display: flex; align-items: flex-start; gap: 0.75rem;
+  }
+  .compare-item:last-child { border-bottom: none; }
+  .compare-before .compare-item { color: #7f1d1d; background: #fff5f5; }
+  .compare-after .compare-item { color: #064e3b; background: #f0fdf4; }
+  .compare-item::before {
+    flex-shrink: 0;
+    font-size: 1rem;
+    margin-top: 1px;
+  }
+  .compare-before .compare-item::before { content: '✕'; color: #ef4444; }
+  .compare-after .compare-item::before { content: '✓'; color: #10b981; font-weight: 700; }
+
+  /* ── MÉTRICAS ── */
+  .metricas { background: var(--navy); }
+  .metricas .section-label { color: #60a5fa; }
+  .metricas h2.section-title { color: #fff; }
+  .metricas .section-desc { color: rgba(255,255,255,0.5); }
+
+  .metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+  .metric-card {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 14px;
+    padding: 1.75rem;
+    transition: border-color 0.25s, transform 0.2s;
+  }
+  .metric-card:hover {
+    border-color: rgba(59,130,246,0.35);
+    transform: translateY(-3px);
+  }
+  .metric-label {
+    font-size: 0.82rem;
+    color: rgba(255,255,255,0.45);
+    margin-bottom: 1rem;
+    line-height: 1.4;
+  }
+  .metric-values {
+    display: flex; align-items: flex-end; gap: 0.75rem;
+    flex-wrap: wrap;
+  }
+  .metric-baseline {
+    font-size: 0.82rem;
+    color: rgba(255,255,255,0.3);
+    text-decoration: line-through;
+  }
+  .metric-target {
+    font-family: var(--font-display);
+    font-size: 1.6rem; font-weight: 800;
+    color: #60a5fa;
+    line-height: 1;
+  }
+  .metric-period {
+    font-size: 0.75rem;
+    color: rgba(255,255,255,0.35);
+    margin-bottom: 3px;
+  }
+
+  /* ── ROADMAP ── */
+  .roadmap { background: var(--gray-100); }
+  .roadmap-list {
+    display: flex; flex-direction: column; gap: 0;
+    position: relative;
+    padding-left: 3rem;
+  }
+  .roadmap-list::before {
+    content: '';
+    position: absolute;
+    left: 20px; top: 28px; bottom: 28px;
+    width: 2px;
+    background: linear-gradient(to bottom, var(--blue), var(--teal));
+  }
+  .roadmap-item {
+    position: relative;
+    padding: 0 0 2.5rem 2.5rem;
+  }
+  .roadmap-dot {
+    position: absolute;
+    left: -2.65rem;
+    top: 4px;
+    width: 16px; height: 16px;
+    border-radius: 50%;
+    background: var(--blue);
+    border: 3px solid var(--gray-100);
+    box-shadow: 0 0 0 3px rgba(26,86,219,0.2);
+  }
+  .roadmap-item:nth-child(3) .roadmap-dot { background: var(--teal); box-shadow: 0 0 0 3px rgba(14,159,110,0.2); }
+  .roadmap-item:nth-child(4) .roadmap-dot { background: var(--purple); box-shadow: 0 0 0 3px rgba(109,40,217,0.2); }
+  .roadmap-item:nth-child(5) .roadmap-dot { background: var(--amber); box-shadow: 0 0 0 3px rgba(217,119,6,0.2); }
+  .roadmap-tag {
+    display: inline-block;
+    font-size: 0.72rem; font-weight: 600;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--blue);
+    margin-bottom: 0.35rem;
+  }
+  .roadmap-item h3 {
+    font-family: var(--font-display);
+    font-size: 1.1rem; font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 0.5rem;
+  }
+  .roadmap-item p {
+    font-size: 0.9rem;
+    color: var(--gray-500);
+    line-height: 1.65;
+    max-width: 680px;
+  }
+
+  /* ── TIME ── */
+  .time-section { background: #fff; }
+  .time-card {
+    background: linear-gradient(135deg, var(--navy) 0%, #1e3a6e 100%);
+    border-radius: 24px;
+    padding: 3.5rem;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 3rem;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .time-card::before {
+    content: '';
+    position: absolute;
+    right: -80px; top: -80px;
+    width: 320px; height: 320px;
+    background: radial-gradient(circle, rgba(26,86,219,0.25) 0%, transparent 70%);
+  }
+  .time-quote {
+    font-family: var(--font-display);
+    font-size: clamp(1.4rem, 3vw, 2rem);
+    font-weight: 700;
+    color: #fff;
+    line-height: 1.35;
+    letter-spacing: -0.02em;
+    margin-bottom: 1.25rem;
+    position: relative;
+    z-index: 1;
+  }
+  .time-quote span { color: #60a5fa; }
+  .time-desc {
+    font-size: 1rem;
+    color: rgba(255,255,255,0.6);
+    line-height: 1.75;
+    max-width: 540px;
+    position: relative; z-index: 1;
+  }
+  .time-badges {
+    display: flex; flex-direction: column; gap: 1rem;
+    position: relative; z-index: 1;
+  }
+  .time-badge {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 12px;
+    padding: 1rem 1.25rem;
+    text-align: center;
+    min-width: 160px;
+  }
+  .time-badge-num {
+    font-family: var(--font-display);
+    font-size: 1.8rem; font-weight: 800;
+    color: #60a5fa;
+  }
+  .time-badge-text {
+    font-size: 0.78rem;
+    color: rgba(255,255,255,0.45);
+    margin-top: 0.2rem;
+  }
+
+  /* ── RISCOS ── */
+  .riscos { background: var(--gray-100); }
+  .riscos-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.25rem;
+  }
+  .risco-card {
+    background: #fff;
+    border: 1px solid var(--gray-200);
+    border-radius: 12px;
+    padding: 1.5rem;
+    border-left: 4px solid var(--blue);
+  }
+  .risco-card.alto { border-left-color: #ef4444; }
+  .risco-card.medio { border-left-color: var(--amber); }
+  .risco-header {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 0.75rem;
+  }
+  .risco-card h4 {
+    font-size: 0.9rem; font-weight: 600;
+    color: var(--navy);
+    line-height: 1.4;
+    flex: 1;
+    padding-right: 0.75rem;
+  }
+  .impacto-badge {
+    font-size: 0.7rem; font-weight: 700;
+    padding: 0.25rem 0.6rem;
+    border-radius: 4px;
+    white-space: nowrap;
+  }
+  .impacto-alto { background: #fef2f2; color: #dc2626; }
+  .impacto-medio { background: var(--amber-light); color: var(--amber); }
+  .risco-card p {
+    font-size: 0.82rem;
+    color: var(--gray-500);
+    line-height: 1.6;
+  }
+  .risco-card p strong {
+    color: var(--teal);
+    font-weight: 500;
+  }
+
+  /* ── CTA FINAL ── */
+  .cta-section {
+    background: var(--navy);
+    text-align: center;
+    padding: 120px 5vw;
+  }
+  .cta-section .section-label { color: #60a5fa; margin-bottom: 1.5rem; }
+  .cta-section h2 {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 800;
+    color: #fff;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+    margin-bottom: 1.25rem;
+  }
+  .cta-section h2 span { color: #60a5fa; }
+  .cta-section p {
+    font-size: 1.05rem;
+    color: rgba(255,255,255,0.55);
+    max-width: 520px;
+    margin: 0 auto 2.5rem;
+    line-height: 1.75;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #08111f;
+    padding: 2rem 5vw;
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 1rem;
+    border-top: 1px solid rgba(255,255,255,0.06);
+  }
+  footer .logo {
+    font-family: var(--font-display);
+    font-size: 1.1rem; font-weight: 800;
+    color: #fff;
+    letter-spacing: -0.02em;
+  }
+  footer .logo span { color: #60a5fa; }
+  footer p {
+    font-size: 0.8rem;
+    color: rgba(255,255,255,0.3);
+  }
+
+  /* ── ANIMATIONS ── */
+  .fade-in {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  @media (max-width: 768px) {
+    .hero-stats { display: none; }
+    .problema-grid { grid-template-columns: 1fr; }
+    .tab-content.active { grid-template-columns: 1fr; }
+    .compare-grid { grid-template-columns: 1fr; }
+    .metrics-grid { grid-template-columns: 1fr 1fr; }
+    .riscos-grid { grid-template-columns: 1fr; }
+    .time-card { grid-template-columns: 1fr; }
+    .nav-links { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Acess<span>IA</span></div>
+  <ul class="nav-links">
+    <li><a href="#problema">Problema</a></li>
+    <li><a href="#modulos">Módulos</a></li>
+    <li><a href="#metricas">Métricas</a></li>
+    <li><a href="#roadmap">Roadmap</a></li>
+    <li><a href="#time" class="nav-cta">Sobre o time</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="hero-badge">Grand Prix SENAI 2026 · Petrobras</div>
+    <h1>Acess<span class="accent">IA</span></h1>
+    <p class="hero-sub">Plataforma Inteligente de Acessibilidade</p>
+    <p>Transformando demandas fragmentadas em inclusão real — com inteligência artificial a serviço das pessoas com deficiência na Petrobras.</p>
+    <div class="hero-ctas">
+      <a href="#modulos" class="btn-primary">Ver a solução →</a>
+      <a href="#problema" class="btn-outline">Entender o problema</a>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div class="stat-card">
+      <div class="stat-number">50k</div>
+      <div class="stat-label">profissionais na Petrobras</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-number">3,2%</div>
+      <div class="stat-label">são pessoas com deficiência</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-number">5</div>
+      <div class="stat-label">módulos integrados</div>
+    </div>
+  </div>
+</section>
+
+<!-- PROBLEMA -->
+<section id="problema" class="problema">
+  <div class="section-label">O desafio</div>
+  <h2 class="section-title">Inclusão superficial<br>não é inclusão</h2>
+  <p class="section-desc">As demandas de acessibilidade chegam por canais dispersos, sem resposta estruturada, gerando retrabalho e mantendo barreiras que deveriam ter sido removidas.</p>
+
+  <div class="problema-grid fade-in">
+    <div class="problema-item">
+      <span class="problema-icon">📥</span>
+      <h3>Canais dispersos</h3>
+      <p>Solicitações chegam por e-mail, telefone e presencialmente para diferentes áreas, sem registro unificado ou rastreabilidade.</p>
+    </div>
+    <div class="problema-item">
+      <span class="problema-icon">🔄</span>
+      <h3>Atuação reativa</h3>
+      <p>Alto esforço manual de triagem e encaminhamento, sem processos definidos, gerando atrasos e frustrações.</p>
+    </div>
+    <div class="problema-item">
+      <span class="problema-icon">🏝️</span>
+      <h3>Ilhas de conhecimento</h3>
+      <p>Soluções já testadas em uma unidade são reinventadas em outra. Não há repositório integrado de boas práticas.</p>
+    </div>
+    <div class="problema-item">
+      <span class="problema-icon">🧱</span>
+      <h3>Barreiras atitudinais</h3>
+      <p>Capacitismo, preconceito e desinformação subestimam a capacidade profissional das PcDs — e isso não se resolve com rampa.</p>
+    </div>
+    <div class="problema-item">
+      <span class="problema-icon">📊</span>
+      <h3>Sem dados para decidir</h3>
+      <p>A liderança não tem visão integrada dos problemas recorrentes, nem métricas para orientar investimentos em acessibilidade.</p>
+    </div>
+    <div class="problema-item">
+      <span class="problema-icon">⏳</span>
+      <h3>Demandas sem resposta</h3>
+      <p>PcDs ficam sem retorno claro ou tempestivo, reforçando a sensação de invisibilidade dentro da organização.</p>
+    </div>
+  </div>
+</section>
+
+<!-- MÓDULOS -->
+<section id="modulos" class="modulos">
+  <div class="section-label">A solução</div>
+  <h2 class="section-title">5 módulos integrados</h2>
+  <p class="section-desc">De um simples formulário a uma plataforma inteligente — cada módulo resolve uma camada do problema.</p>
+
+  <div class="modulos-tabs">
+    <button class="tab-btn active" onclick="showTab('central')">01 · Central de Demandas</button>
+    <button class="tab-btn" onclick="showTab('ia')">02 · Núcleo de IA</button>
+    <button class="tab-btn" onclick="showTab('base')">03 · Base de Conhecimento</button>
+    <button class="tab-btn" onclick="showTab('capacitacao')">04 · Capacitação</button>
+    <button class="tab-btn" onclick="showTab('painel')">05 · Painel de Gestão</button>
+  </div>
+
+  <div id="tab-central" class="tab-content active">
+    <div class="tab-info">
+      <h3>Central de Demandas</h3>
+      <p>Ponto único de entrada para qualquer colaborador registrar uma necessidade de acessibilidade — de forma acessível, multicanal e com rastreabilidade completa.</p>
+      <ul class="feature-list">
+        <li>Formulário 100% acessível (WCAG 2.1 AA, leitor de tela, navegação por teclado)</li>
+        <li>Registro por texto, áudio ou vídeo em LIBRAS</li>
+        <li>Entrada via WhatsApp, e-mail, intranet e app web</li>
+        <li>Protocolo automático com confirmação imediata</li>
+        <li>Acompanhamento de status em tempo real</li>
+        <li>Histórico de demandas por colaborador</li>
+      </ul>
+    </div>
+    <div class="tab-visual">
+      <div class="feature-card">
+        <div class="fc-icon" style="background:rgba(59,130,246,0.15)">📝</div>
+        <div class="fc-text"><h4>Formulário acessível</h4><p>Compatível com NVDA, JAWS e VoiceOver</p></div>
+        <span class="prio-badge prio-alta">Alta</span>
+      </div>
+      <div class="feature-card">
+        <div class="fc-icon" style="background:rgba(16,185,129,0.15)">🎥</div>
+        <div class="fc-text"><h4>Entrada em LIBRAS</h4><p>Registro por vídeo para PcD auditiva</p></div>
+        <span class="prio-badge prio-alta">Alta</span>
+      </div>
+      <div class="feature-card">
+        <div class="fc-icon" style="background:rgba(245,158,11,0.15)">📱</div>
+        <div class="fc-text"><h4>WhatsApp integrado</h4><p>Canal mais acessível e familiar</p></div>
+        <span class="prio-badge prio-alta">Alta</span>
+      </div>
+      <div class="feature-card">
+        <div class="fc-icon" style="background:rgba(139,92,246,0.15)">🔖</div>
+        <div class="fc-text"><h4>Protocolo automático</h4><p>Confirmação imediata ao solicitante</p></div>
+        <span class="prio-badge prio-alta">Alta</span>
+      </div>
+      <div class="feature-card">
+        <div class="fc-icon" style="background:rgba(59,130,246,0.15)">📂</div>
+        <div class="fc-text"><h4>Histórico por colaborador</h4><p>Registro e evolução de cada caso</p></div>
+        <span class="prio-badge prio-media">Média</span>
+      </div>
+    </div>
+  </div>
+
+  <div id="tab-ia" class="tab-content">
+    <div class="tab-info">
+      <h3>Núcleo de Inteligência</h3>
+      <p>O coração da plataforma. Transforma o esforço manual de triagem em um processo automatizado, contextualizado e orientado por dados — em segundos.</p>
+      <ul class="feature-list">
+        <li>NLP classifica a demanda por tipo de barreira automaticamente</li>
+        <li>Algoritmo de prioridade considera recorrência e impacto</li>
+        <li>Roteamento automático para a área responsável correta</li>
+        <li>Detecção de padrões e alertas preventivos</li>
+        <li>Resposta preliminar contextualizada ao solicitante</li>
+        <li>Aprendizado contínuo com feedbacks das resoluções</li>
+      </ul>
+    </div>
+    <div class="tab-visual">
+      <div class="feature-card">
+        <div class="fc-icon" style="background:rgba(139,92,246,0.15)">🧠</div>
+        <div class="fc-text"><h4>Classificação automática (NLP)</h4><p>6 tipos de barreira identificados</p></div>
+        <span class="prio-badge prio-alta">Alta</span>
+      </div>
+      <div class="feature-card">
+        <div class="fc-icon" style="background:rgba(239,68,68,0.15)">⚡</div>
+        <div class="fc-text"><h4>Priorização inteligente</h4><p>Urgência, recorrência e impacto</p></div>
+        <span class="prio-badge prio-alta">Alta</span>
+      </div>
+      <div class="feature-card">
+        <div class="fc-icon" style="background:rgba(16,185,129,0.15)">🔀</div>
+        <div class="fc-text"><h4>Encaminhamento automático</h4><p>Roteamento para área correta com contexto</p></div>
+        <span class="prio-badge prio-alta">Alta</span>
+      </div>
+      <div class="feature-card">
+        <div class="fc-icon" style="background:rgba(245,158,11,0.15)">📈</div>
+        <div class="fc-text"><h4>Detecção de padrões</h4><p>Alertas preventivos antes de escalar</p></div>
+        <span class="prio-badge prio-alta">Alta</span>
+      </div>
+      <div class="feature-card">
+        <div class="fc-icon" style="background:rgba(59,130,246,0.15)">🔁</div>
+        <div class="fc-text"><h4>Aprendizado contínuo</h4><p>Modelo melhora a cada resolução</p></div>
+        <span class="prio-badge prio-media">Média</span>
+      </div>
+    </div>
+  </div>
+
+  <div id="tab-base" class="tab-content">
+    <div class="tab-info">
+      <h3>Base de Conhecimento</h3>
+      <p>Repositório vivo que conecta problemas a soluções já testadas — eliminando retrabalho e acelerando respostas com inteligência acumulada.</p>
+      <ul class="feature-list">
+        <li>Lei Brasileira de Inclusão, NBR 9050 e normas internas</li>
+        <li>Catálogo de soluções já implementadas por área e unidade</li>
+        <li>Tecnologias assistivas homologadas pela empresa</li>
+        <li>Cases e boas práticas de outras unidades</li>
+        <li>Busca semântica por linguagem natural</li>
+        <li>Retroalimentação automática com cada resolução</li>
+      </ul>
+    </div>
+    <div class="tab-visual">
+      <div class="feature-card">
+        <div class="fc-icon" style="background:rgba(16,185,129,0.15)">⚖️</div>
+        <div class="fc-text"><h4>Legislação e normas</h4><p>LBI, NBR 9050, políticas internas</p></div>
+        <span class="prio-badge prio-alta">Alta</span>
+      </div>
+      <div class="feature-card">
+        <div class="fc-icon" style="background:rgba(59,130,246,0.15)">💡</div>
+        <div class="fc-text"><h4>Catálogo de soluções</h4><p>200+ soluções catalogadas na meta</p></div>
+        <span class="prio-badge prio-alta">Alta</span>
+      </div>
+      <div class="feature-card">
+        <div class="fc-icon" style="background:rgba(245,158,11,0.15)">🦾</div>
+        <div class="fc-text"><h4>Tecnologias assistivas</h4><p>Dispositivos e softwares homologados</p></div>
+        <span class="prio-badge prio-alta">Alta</span>
+      </div>
+      <div class="feature-card">
+        <div class="fc-icon" style="background:rgba(139,92,246,0.15)">🔍</div>
+        <div class="fc-text"><h4>Busca semântica</h4><p>Linguagem natural, não só palavras-chave</p></div>
+        <span class="prio-badge prio-media">Média</span>
+      </div>
+      <div class="feature-card">
+        <div class="fc-icon" style="background:rgba(239,68,68,0.15)">🔄</div>
+        <div class="fc-text"><h4>Retroalimentação automática</h4><p>Base cresce com cada resolução</p></div>
+        <span class="prio-badge prio-alta">Alta</span>
+      </div>
+    </div>
+  </div>
+
+  <div id="tab-capacitacao" class="tab-content">
+    <div class="tab-info">
+      <h3>Capacitação e Cultura</h3>
+      <p>Endereça as barreiras atitudinais — as mais difíceis de remover. Porque não basta uma rampa: é preciso mudar a cultura e combater o capacitismo.</p>
+      <ul class="feature-list">
+        <li>Trilhas de aprendizado com certificação interna</li>
+        <li>Microlearning para gestores ativado ao contratar PcD</li>
+        <li>Simulador de empatia para diferentes tipos de deficiência</li>
+        <li>Conteúdo adaptado por tipo de deficiência</li>
+        <li>Integração com canais de comunicação interna</li>
+        <li>Selo de equipe inclusiva para unidades que atingem metas</li>
+      </ul>
+    </div>
+    <div class="tab-visual">
+      <div class="feature-card">
+        <div class="fc-icon" style="background:rgba(245,158,11,0.15)">📚</div>
+        <div class="fc-text"><h4>Trilhas de aprendizado</h4><p>D&I, deficiências, combate ao capacitismo</p></div>
+        <span class="prio-badge prio-alta">Alta</span>
+      </div>
+      <div class="feature-card">
+        <div class="fc-icon" style="background:rgba(59,130,246,0.15)">⚡</div>
+        <div class="fc-text"><h4>Microlearning para gestores</h4><p>Ativado automaticamente na admissão de PcD</p></div>
+        <span class="prio-badge prio-alta">Alta</span>
+      </div>
+      <div class="feature-card">
+        <div class="fc-icon" style="background:rgba(139,92,246,0.15)">🥽</div>
+        <div class="fc-text"><h4>Simulador de empatia</h4><p>Perspectiva de diferentes deficiências</p></div>
+        <span class="prio-badge prio-media">Média</span>
+      </div>
+      <div class="feature-card">
+        <div class="fc-icon" style="background:rgba(16,185,129,0.15)">🏆</div>
+        <div class="fc-text"><h4>Certificação de equipes</h4><p>Selo para unidades que atingem metas</p></div>
+        <span class="prio-badge prio-baixa">Baixa</span>
+      </div>
+    </div>
+  </div>
+
+  <div id="tab-painel" class="tab-content">
+    <div class="tab-info">
+      <h3>Painel de Gestão</h3>
+      <p>Inteligência organizacional em tempo real. Transforma dados fragmentados em decisões estratégicas proativas — e não mais reativas.</p>
+      <ul class="feature-list">
+        <li>Mapa de barreiras georreferenciado por unidade</li>
+        <li>Taxa de resolução, tempo médio e NPS do solicitante</li>
+        <li>Benchmark de desempenho entre unidades</li>
+        <li>Alertas preventivos baseados em padrões detectados</li>
+        <li>Painel de conformidade com a Lei Brasileira de Inclusão</li>
+        <li>Relatórios executivos em PDF e Excel</li>
+      </ul>
+    </div>
+    <div class="tab-visual">
+      <div class="feature-card">
+        <div class="fc-icon" style="background:rgba(59,130,246,0.15)">🗺️</div>
+        <div class="fc-text"><h4>Mapa de barreiras</h4><p>Georreferenciado por tipo e unidade</p></div>
+        <span class="prio-badge prio-alta">Alta</span>
+      </div>
+      <div class="feature-card">
+        <div class="fc-icon" style="background:rgba(16,185,129,0.15)">📊</div>
+        <div class="fc-text"><h4>Indicadores de resolução</h4><p>Taxa, tempo médio, NPS</p></div>
+        <span class="prio-badge prio-alta">Alta</span>
+      </div>
+      <div class="feature-card">
+        <div class="fc-icon" style="background:rgba(245,158,11,0.15)">🏅</div>
+        <div class="fc-text"><h4>Benchmark entre unidades</h4><p>Comparativo de desempenho em D&I</p></div>
+        <span class="prio-badge prio-media">Média</span>
+      </div>
+      <div class="feature-card">
+        <div class="fc-icon" style="background:rgba(239,68,68,0.15)">🔔</div>
+        <div class="fc-text"><h4>Alertas preventivos</h4><p>Antes que o problema escale</p></div>
+        <span class="prio-badge prio-alta">Alta</span>
+      </div>
+      <div class="feature-card">
+        <div class="fc-icon" style="background:rgba(139,92,246,0.15)">📋</div>
+        <div class="fc-text"><h4>Painel de conformidade legal</h4><p>Monitoramento da LBI e normas internas</p></div>
+        <span class="prio-badge prio-alta">Alta</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COMO FUNCIONA -->
+<section id="como" class="como">
+  <div class="section-label">Fluxo da solução</div>
+  <h2 class="section-title">Como funciona na prática</h2>
+  <p class="section-desc">Da demanda à resolução — um fluxo contínuo, automatizado e orientado por dados.</p>
+
+  <div class="flow fade-in">
+    <div class="flow-step">
+      <div class="flow-num">1</div>
+      <h4>Registro</h4>
+      <p>PcD registra demanda pelo canal preferido (WhatsApp, formulário, vídeo em LIBRAS)</p>
+    </div>
+    <div class="flow-step">
+      <div class="flow-num">2</div>
+      <h4>Classificação IA</h4>
+      <p>NLP identifica o tipo de barreira e o nível de urgência em segundos</p>
+    </div>
+    <div class="flow-step">
+      <div class="flow-num">3</div>
+      <h4>Correlação</h4>
+      <p>IA busca soluções já existentes na base de conhecimento integrada</p>
+    </div>
+    <div class="flow-step">
+      <div class="flow-num">4</div>
+      <h4>Encaminhamento</h4>
+      <p>Demanda roteada automaticamente à área responsável com contexto completo</p>
+    </div>
+    <div class="flow-step">
+      <div class="flow-num">5</div>
+      <h4>Resolução</h4>
+      <p>Área recebe demanda estruturada, resolve e registra a solução adotada</p>
+    </div>
+    <div class="flow-step">
+      <div class="flow-num">6</div>
+      <h4>Aprendizado</h4>
+      <p>Resolução alimenta a base e melhora o modelo para a próxima demanda</p>
+    </div>
+  </div>
+</section>
+
+<!-- COMPARATIVO -->
+<section class="comparativo">
+  <div class="section-label">Antes e depois</div>
+  <h2 class="section-title">O que muda com o AcessIA</h2>
+  <p class="section-desc">Não é uma digitalização do processo atual. É uma transformação da forma como a organização enxerga e atua sobre acessibilidade.</p>
+
+  <div class="compare-grid fade-in">
+    <div class="compare-col compare-before">
+      <div class="compare-header">
+        <span>✕</span> Situação atual
+      </div>
+      <div class="compare-items">
+        <div class="compare-item">Demandas chegam por e-mail, telefone e presencialmente, sem registro unificado</div>
+        <div class="compare-item">Triagem manual com alto esforço e sem padronização entre áreas</div>
+        <div class="compare-item">Soluções já testadas reinventadas a cada nova demanda similar</div>
+        <div class="compare-item">Gestores sem preparo ao receber colaborador PcD na equipe</div>
+        <div class="compare-item">Liderança sem dados para embasar decisões de acessibilidade</div>
+        <div class="compare-item">PcD fica sem resposta clara ou tempestiva — sensação de invisibilidade</div>
+      </div>
+    </div>
+    <div class="compare-col compare-after">
+      <div class="compare-header">
+        <span>✓</span> Com AcessIA
+      </div>
+      <div class="compare-items">
+        <div class="compare-item">Canal único acessível com protocolo automático e rastreabilidade completa</div>
+        <div class="compare-item">IA classifica, prioriza e encaminha em segundos, sem esforço manual</div>
+        <div class="compare-item">Base de conhecimento conecta problema à melhor solução já testada</div>
+        <div class="compare-item">Microlearning obrigatório ativado automaticamente no momento certo</div>
+        <div class="compare-item">Painel em tempo real com métricas, alertas e benchmark entre unidades</div>
+        <div class="compare-item">Resposta preliminar imediata com prazo estimado de resolução</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MÉTRICAS -->
+<section id="metricas" class="metricas">
+  <div class="section-label">Impacto esperado</div>
+  <h2 class="section-title">Métricas de sucesso</h2>
+  <p class="section-desc">O que vamos medir para saber se está funcionando — com baseline atual e metas em 6 e 12 meses.</p>
+
+  <div class="metrics-grid fade-in">
+    <div class="metric-card">
+      <div class="metric-label">Taxa de resolução de demandas</div>
+      <div class="metric-values">
+        <span class="metric-baseline">desconhecido</span>
+        <span class="metric-target">80%</span>
+        <span class="metric-period">em 12 meses</span>
+      </div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-label">Tempo médio de encaminhamento</div>
+      <div class="metric-values">
+        <span class="metric-baseline">&gt;5 dias</span>
+        <span class="metric-target">&lt;8h</span>
+        <span class="metric-period">em 12 meses</span>
+      </div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-label">Redução de retrabalho por demanda recorrente</div>
+      <div class="metric-values">
+        <span class="metric-baseline">não medido</span>
+        <span class="metric-target">−70%</span>
+        <span class="metric-period">em 12 meses</span>
+      </div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-label">Satisfação do solicitante (NPS)</div>
+      <div class="metric-values">
+        <span class="metric-baseline">não medido</span>
+        <span class="metric-target">60+</span>
+        <span class="metric-period">em 12 meses</span>
+      </div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-label">Gestores capacitados em D&I</div>
+      <div class="metric-values">
+        <span class="metric-baseline">&lt;30%</span>
+        <span class="metric-target">90%</span>
+        <span class="metric-period">em 12 meses</span>
+      </div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-label">Soluções catalogadas na base de conhecimento</div>
+      <div class="metric-values">
+        <span class="metric-baseline">0</span>
+        <span class="metric-target">500+</span>
+        <span class="metric-period">em 12 meses</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ROADMAP -->
+<section id="roadmap" class="roadmap">
+  <div class="section-label">Implementação</div>
+  <h2 class="section-title">Roadmap em 5 fases</h2>
+  <p class="section-desc">Da descoberta à escala — uma jornada planejada, iterativa e orientada por evidências.</p>
+
+  <div class="roadmap-list fade-in">
+    <div class="roadmap-item">
+      <div class="roadmap-dot"></div>
+      <div class="roadmap-tag">Meses 1–2</div>
+      <h3>Fase 0 · Discovery</h3>
+      <p>Mapeamento detalhado de demandas atuais, entrevistas com PcDs e áreas de suporte, levantamento de sistemas existentes e definição da arquitetura técnica.</p>
+    </div>
+    <div class="roadmap-item">
+      <div class="roadmap-dot"></div>
+      <div class="roadmap-tag">Meses 3–5</div>
+      <h3>Fase 1 · MVP</h3>
+      <p>Central de demandas com formulário web acessível e e-mail, núcleo de IA com classificação e encaminhamento automático, base de conhecimento inicial e painel básico de acompanhamento.</p>
+    </div>
+    <div class="roadmap-item">
+      <div class="roadmap-dot"></div>
+      <div class="roadmap-tag">Meses 6–9</div>
+      <h3>Fase 2 · Expansão</h3>
+      <p>Integração com WhatsApp e intranet, módulo de capacitação com primeiras trilhas, alertas preventivos e detecção de padrões, benchmark entre unidades.</p>
+    </div>
+    <div class="roadmap-item">
+      <div class="roadmap-dot"></div>
+      <div class="roadmap-tag">Meses 10–12</div>
+      <h3>Fase 3 · Maturidade</h3>
+      <p>Aprendizado contínuo do modelo de IA, simulador de empatia, painel executivo completo, integração com SAP e LMS corporativo, certificação de equipes inclusivas.</p>
+    </div>
+    <div class="roadmap-item">
+      <div class="roadmap-dot"></div>
+      <div class="roadmap-tag">Ano 2+</div>
+      <h3>Fase 4 · Escala</h3>
+      <p>Expansão para todas as unidades da Petrobras, integração com fornecedores externos, publicação do primeiro relatório anual de acessibilidade orientado por dados.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TIME -->
+<section id="time" class="time-section">
+  <div class="section-label">Sobre o time</div>
+  <h2 class="section-title">Por que ouvir a gente?</h2>
+  <p class="section-desc">Porque esta solução não nasceu numa sala de reunião — nasceu da experiência de quem vive as barreiras todos os dias.</p>
+
+  <div class="time-card fade-in">
+    <div>
+      <p class="time-quote">"Esta solução nasce <span>de dentro.</span>"</p>
+      <p class="time-desc">O time que propõe o AcessIA é formado por pessoas com deficiência física. Não estamos resolvendo um problema abstrato — estamos resolvendo um problema que vivemos. Isso garante que cada funcionalidade seja pensada com empatia real, não apenas com boas intenções. Sabemos o que é não ter resposta. Sabemos o que é ser subestimado. E sabemos exatamente o que precisa mudar.</p>
+    </div>
+    <div class="time-badges">
+      <div class="time-badge">
+        <div class="time-badge-num">2</div>
+        <div class="time-badge-text">integrantes com<br>deficiência física</div>
+      </div>
+      <div class="time-badge">
+        <div class="time-badge-num">1</div>
+        <div class="time-badge-text">problema real<br>que vivemos</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RISCOS -->
+<section class="riscos">
+  <div class="section-label">Gestão de riscos</div>
+  <h2 class="section-title">O que pode dar errado</h2>
+  <p class="section-desc">Identificamos os principais riscos — e já temos plano para cada um deles.</p>
+
+  <div class="riscos-grid fade-in">
+    <div class="risco-card alto">
+      <div class="risco-header">
+        <h4>Resistência cultural à mudança</h4>
+        <span class="impacto-badge impacto-alto">Alto</span>
+      </div>
+      <p><strong>Mitigação:</strong> Programa de change management com liderança como agentes de inclusão, início por unidades piloto voluntárias.</p>
+    </div>
+    <div class="risco-card alto">
+      <div class="risco-header">
+        <h4>Qualidade insuficiente do modelo de IA nas fases iniciais</h4>
+        <span class="impacto-badge impacto-alto">Alto</span>
+      </div>
+      <p><strong>Mitigação:</strong> Início com regras explícitas (rule-based) e transição gradual para ML conforme dados históricos se acumulam.</p>
+    </div>
+    <div class="risco-card alto">
+      <div class="risco-header">
+        <h4>Privacidade e uso indevido de dados sensíveis de PcDs</h4>
+        <span class="impacto-badge impacto-alto">Alto</span>
+      </div>
+      <p><strong>Mitigação:</strong> Conformidade LGPD desde o design, consentimento granular e anonimização nos relatórios analíticos.</p>
+    </div>
+    <div class="risco-card medio">
+      <div class="risco-header">
+        <h4>Baixa adesão das áreas de suporte à plataforma</h4>
+        <span class="impacto-badge impacto-medio">Médio</span>
+      </div>
+      <p><strong>Mitigação:</strong> Integração com ferramentas já usadas pelas áreas, SLA monitorado e visível para a liderança.</p>
+    </div>
+    <div class="risco-card medio">
+      <div class="risco-header">
+        <h4>Dificuldade de integração com sistemas legados</h4>
+        <span class="impacto-badge impacto-medio">Médio</span>
+      </div>
+      <p><strong>Mitigação:</strong> Discovery técnico antes do desenvolvimento, arquitetura de APIs desacoplada e independente de sistemas core.</p>
+    </div>
+    <div class="risco-card alto">
+      <div class="risco-header">
+        <h4>Viés algorítmico prejudicando PcDs específicas</h4>
+        <span class="impacto-badge impacto-alto">Alto</span>
+      </div>
+      <p><strong>Mitigação:</strong> Auditoria periódica do modelo, comitê com representantes PcD na revisão dos outputs da IA.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<section class="cta-section">
+  <div class="section-label">Grand Prix SENAI 2026</div>
+  <h2>Inclusão real<br>começa com <span>dados reais</span></h2>
+  <p>O AcessIA não é uma promessa de futuro — é um plano concreto para transformar a forma como a maior empresa de energia do Brasil trata suas pessoas com deficiência.</p>
+  <div style="display:flex; gap:1rem; justify-content:center; flex-wrap:wrap;">
+    <a href="#modulos" class="btn-primary">Explorar os módulos →</a>
+    <a href="#roadmap" class="btn-outline">Ver o roadmap</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="logo">Acess<span>IA</span></div>
+  <p>Plataforma Inteligente de Acessibilidade · Petrobras · Grand Prix SENAI 2026</p>
+  <p style="color:rgba(255,255,255,0.2)">PRD v1.0 · Abril 2026</p>
+</footer>
+
+<script>
+  // Tab switching
+  function showTab(id) {
+    document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('tab-' + id).classList.add('active');
+    event.target.classList.add('active');
+  }
+
+  // Fade-in on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
